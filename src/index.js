@@ -119,7 +119,6 @@ function handle(ws, m) {
       send(ws, { type: 'me', me: meView(u) }); roomBroadcast(r, { type: 'gift', from: pub(u), gift: g, host: pub(h) }); broadcastAdmin(); return;
     }
     case 'chat': { const r = rooms[ws.room]; const t = String(m.text || '').trim().slice(0, 200); if (!r || !t) return; return roomBroadcast(r, { type: 'chat', from: pub(u), text: t }); }
-    case 'topup': u.coins += 50; save(); send(ws, { type: 'coins', coins: u.coins }); return broadcastAdmin();
     case 'report': {
       const reason = String(m.reason || '').trim().slice(0, 300); if (!reason) return send(ws, { type: 'error', msg: 'اكتب سبب البلاغ' });
       const rep = { id: rid(), t: Date.now(), by: pub(u), kind: m.kind === 'room' ? 'room' : 'user', reason, status: 'open' };
